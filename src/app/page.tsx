@@ -1,17 +1,16 @@
 "use client";
 import { useState, useEffect } from "react";
+import { FaGithub, FaLinkedin, FaTwitter, FaInstagram } from "react-icons/fa";
 import Header from "@/components/Header";
 import HomeView from "@/components/Home";
 import AboutMe from "@/components/AboutMe";
 import Portfolio from "@/components/Portfolio";
-import Resume from "@/components/Resume";
 import Contact from "@/components/Contact";
 import WaveBackground from "@/components/WaveBackground";
 import CursorSpotlight from "@/components/CursorSpotlight";
 import ScrollToTop from "@/components/ScrollToTop";
 
 export default function Home() {
-  const [activeView, setActiveView] = useState("Home");
   const [isDark, setIsDark] = useState(true);
   const [mounted, setMounted] = useState(false);
 
@@ -43,44 +42,48 @@ export default function Home() {
     });
   };
 
-  const renderContent = () => {
-    switch (activeView) {
-      case "Home": return <HomeView setActiveView={setActiveView} isDark={isDark} toggleDarkMode={toggleDarkMode} />;
-      case "Portfolio": return <Portfolio />;
-      case "Resume": return <Resume />;
-      case "Contact": return <Contact />;
-      default: return <AboutMe />;
-    }
-  };
-
-  if (!mounted) {
-    return (
-      <div className="dark flex flex-col min-h-screen bg-[#060e0a] relative overflow-hidden">
-        <CursorSpotlight />
-        <WaveBackground />
-        <Header activeView={activeView} setActiveView={setActiveView} isDark={true} toggleDarkMode={() => {}} />
-        <main className="flex-1 max-w-7xl w-full mx-auto p-4 md:p-8 relative z-10">
-          <HomeView setActiveView={setActiveView} isDark={true} toggleDarkMode={() => {}} />
-        </main>
-      </div>
-    );
-  }
+  const themeClass = !mounted
+    ? "dark bg-[#060e0a] text-emerald-50/90"
+    : "dark:bg-[#060e0a] dark:text-emerald-50/90 bg-slate-50 text-slate-800";
 
   return (
-    <div className="flex flex-col min-h-screen transition-colors duration-300 dark:bg-[#060e0a] dark:text-emerald-50/90 bg-slate-50 text-slate-800 relative overflow-hidden">
+    <div className={`flex flex-col min-h-screen transition-colors duration-300 relative overflow-x-clip ${themeClass}`}>
       <CursorSpotlight />
       <WaveBackground />
-      <ScrollToTop />
-      <Header 
-        activeView={activeView} 
-        setActiveView={setActiveView} 
-        isDark={isDark} 
-        toggleDarkMode={toggleDarkMode} 
+      {mounted && <ScrollToTop />}
+
+      <Header
+        isDark={mounted ? isDark : true}
+        toggleDarkMode={mounted ? toggleDarkMode : undefined}
       />
-      
-      <main key={activeView} className="flex-1 max-w-7xl w-full mx-auto transition-colors duration-300 p-4 md:p-8 relative z-10 animate-in fade-in duration-300">
-        {renderContent()}
+
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 md:px-8 relative z-10 divide-y dark:divide-white/10 divide-slate-200/80">
+        <HomeView />
+        <AboutMe />
+        <Portfolio />
+        <Contact />
       </main>
+
+      <footer className="relative z-10 border-t dark:border-white/10 border-slate-200/80 dark:bg-[#060e0a]/60 bg-white/60 backdrop-blur-sm">
+        <div className="max-w-6xl mx-auto px-6 md:px-10 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs dark:text-slate-400 text-slate-500 font-medium">
+          <p>© 2026 Eric Dominic Momo. All rights reserved.</p>
+
+          <div className="flex items-center gap-4 dark:text-slate-300 text-slate-600">
+            <a href="https://github.com/EricMomo2957" target="_blank" rel="noopener noreferrer" className="hover:text-[#2ecc71] transition-colors" title="GitHub" aria-label="GitHub">
+              <FaGithub size={17} />
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="hover:text-[#2ecc71] transition-colors" title="LinkedIn" aria-label="LinkedIn">
+              <FaLinkedin size={17} />
+            </a>
+            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="hover:text-[#2ecc71] transition-colors" title="Twitter" aria-label="Twitter">
+              <FaTwitter size={17} />
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="hover:text-[#2ecc71] transition-colors" title="Instagram" aria-label="Instagram">
+              <FaInstagram size={17} />
+            </a>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
