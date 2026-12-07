@@ -6,25 +6,16 @@ import {
   Briefcase,
   Download,
   ExternalLink,
-  ArrowRight,
   Sparkles,
   CheckCircle2,
   Globe,
-  Layers,
-  Code2,
   Calendar,
   Building2,
-  FileText,
-  ChevronRight
+  FileText
 } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 
-interface PortfolioProps {
-  initialTab?: "projects" | "timeline";
-}
-
-export default function Portfolio({ initialTab = "projects" }: PortfolioProps) {
-  const [activeTab, setActiveTab] = useState<"projects" | "timeline">(initialTab === "timeline" ? "timeline" : "projects");
+export default function Portfolio() {
   const [activeCategory, setActiveCategory] = useState<string>("All");
 
   const categories = ["All", "Full-Stack & Backend", "OJT & Systems", "Capstone & AI"];
@@ -128,89 +119,65 @@ export default function Portfolio({ initialTab = "projects" }: PortfolioProps) {
     : projects.filter(p => p.category === activeCategory || (activeCategory === "Full-Stack & Backend" && p.id === "mentor"));
 
   return (
-    <section className="p-4 sm:p-6 md:p-10 space-y-10 max-w-6xl mx-auto">
-
-      {/* Top Header & Action Row */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b dark:border-white/10 border-slate-200/80">
-        <div className="space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border dark:border-white/10 border-slate-300 dark:bg-white/[0.04] bg-slate-100 text-xs font-semibold uppercase tracking-wider text-[#2ecc71]">
-            <Briefcase size={13} />
-            Projects &amp; Professional Experience
+    <>
+      {/* 1. FEATURED PROJECTS SECTION */}
+      <section
+        id="projects"
+        tabIndex={-1}
+        className="py-14 sm:py-16 md:py-20 px-4 sm:px-6 md:px-10 space-y-10 max-w-6xl mx-auto focus:outline-none"
+      >
+        {/* Top Header & Action Row */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b dark:border-white/10 border-slate-200/80">
+          <div className="space-y-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border dark:border-white/10 border-slate-300 dark:bg-white/[0.04] bg-slate-100 text-xs font-semibold uppercase tracking-wider text-[#2ecc71]">
+              <Briefcase size={13} />
+              Featured Work
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black dark:text-white text-slate-900 tracking-tight leading-tight">
+              Projects
+            </h2>
+            <p className="dark:text-slate-400 text-slate-600 text-sm sm:text-base max-w-2xl leading-relaxed">
+              Production systems, freelance client platforms, and software milestones built with modern full-stack architectures and clean engineering practices.
+            </p>
           </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black dark:text-white text-slate-900 tracking-tight leading-tight">
-            Portfolio &amp; Career Timeline
-          </h1>
-          <p className="dark:text-slate-400 text-slate-600 text-sm sm:text-base max-w-2xl leading-relaxed">
-            Production systems, freelance client platforms, and software milestones built with modern full-stack architectures and clean engineering practices.
-          </p>
-        </div>
 
-        {/* Download Action CTAs */}
-        <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
-          <a
-            href="/Eric_Dominic_Momo_Resume.pdf"
-            download="Eric_Dominic_Momo_Resume.pdf"
-            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-[#2ecc71] hover:bg-[#27ae60] text-slate-950 px-5 py-2.5 rounded-xl font-bold text-xs transition-all shadow-md shadow-[#2ecc71]/20 hover:scale-105 active:scale-95 cursor-pointer"
-          >
-            <Download size={14} /> Download Resume (.pdf)
-          </a>
-          <a
-            href="/Eric_Dominic_Momo_Cover_Letter.pdf"
-            download="Eric_Dominic_Momo_Cover_Letter.pdf"
-            className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 dark:bg-white/5 bg-slate-100 hover:bg-slate-200 dark:hover:bg-white/10 dark:text-slate-200 text-slate-700 px-4 py-2.5 rounded-xl font-semibold text-xs border dark:border-white/10 border-slate-200 transition-all cursor-pointer"
-          >
-            <FileText size={14} /> Cover Letter
-          </a>
-        </div>
-      </div>
-
-      {/* Modern Minimalist View Switcher & Filters */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        {/* Main View Switcher Tabs */}
-        <div className="flex items-center gap-1.5 p-1 rounded-2xl dark:bg-white/[0.04] bg-slate-100 border dark:border-white/10 border-slate-200 self-start">
-          <button
-            onClick={() => setActiveTab("projects")}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${activeTab === "projects"
-              ? "bg-[#2ecc71] text-slate-950 shadow-md"
-              : "dark:text-slate-300 text-slate-600 hover:text-slate-900 dark:hover:text-white"
-              }`}
-          >
-            Project Cards
-          </button>
-          <button
-            onClick={() => setActiveTab("timeline")}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${activeTab === "timeline"
-              ? "bg-[#2ecc71] text-slate-950 shadow-md"
-              : "dark:text-slate-300 text-slate-600 hover:text-slate-900 dark:hover:text-white"
-              }`}
-          >
-            Experience Timeline
-          </button>
-        </div>
-
-        {/* Category Pills for Projects */}
-        {activeTab === "projects" && (
-          <div className="flex flex-wrap items-center gap-1.5 overflow-x-auto">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setActiveCategory(cat)}
-                className={`px-3 py-1.5 rounded-xl text-[11px] font-semibold transition-all cursor-pointer shrink-0 ${activeCategory === cat
-                  ? "border border-[#2ecc71] bg-[#2ecc71]/10 text-[#2ecc71] font-bold"
-                  : "dark:bg-white/[0.02] bg-slate-100 dark:text-slate-400 text-slate-600 border dark:border-white/5 border-slate-200 hover:border-[#2ecc71]/30"
-                  }`}
-              >
-                {cat}
-              </button>
-            ))}
+          {/* Download Action CTAs */}
+          <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
+            <a
+              href="/Eric_Dominic_Momo_Resume.pdf"
+              download="Eric_Dominic_Momo_Resume.pdf"
+              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-[#2ecc71] hover:bg-[#27ae60] text-slate-950 px-5 py-2.5 rounded-xl font-bold text-xs transition-all shadow-md shadow-[#2ecc71]/20 hover:scale-105 active:scale-95 cursor-pointer"
+            >
+              <Download size={14} /> Download Resume (.pdf)
+            </a>
+            <a
+              href="/Eric_Dominic_Momo_Cover_Letter.pdf"
+              download="Eric_Dominic_Momo_Cover_Letter.pdf"
+              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 dark:bg-white/5 bg-slate-100 hover:bg-slate-200 dark:hover:bg-white/10 dark:text-slate-200 text-slate-700 px-4 py-2.5 rounded-xl font-semibold text-xs border dark:border-white/10 border-slate-200 transition-all cursor-pointer"
+            >
+              <FileText size={14} /> Cover Letter
+            </a>
           </div>
-        )}
-      </div>
+        </div>
 
-      {/* 1. PROJECT CARDS SECTION */}
-      {activeTab === "projects" && (
-        <div className="space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Category Filter Pills */}
+        <div className="flex flex-wrap items-center gap-1.5 overflow-x-auto">
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              onClick={() => setActiveCategory(cat)}
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer shrink-0 ${activeCategory === cat
+                ? "border border-[#2ecc71] bg-[#2ecc71]/10 text-[#2ecc71] font-bold"
+                : "dark:bg-white/[0.02] bg-slate-100 dark:text-slate-400 text-slate-600 border dark:border-white/5 border-slate-200 hover:border-[#2ecc71]/30"
+                }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+
+        {/* Project Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredProjects.map((p) => (
               <div
                 key={p.id}
@@ -330,24 +297,32 @@ export default function Portfolio({ initialTab = "projects" }: PortfolioProps) {
                 </div>
               </div>
             ))}
-          </div>
         </div>
-      )}
+      </section>
 
       {/* 2. EXPERIENCE & RESUME TIMELINE SECTION */}
-      {activeTab === "timeline" && (
-        <div className="space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <section
+        id="experience"
+        tabIndex={-1}
+        className="py-14 sm:py-16 md:py-20 px-4 sm:px-6 md:px-10 space-y-8 max-w-6xl mx-auto focus:outline-none"
+      >
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div className="space-y-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border dark:border-white/10 border-slate-300 dark:bg-white/[0.04] bg-slate-100 text-xs font-semibold uppercase tracking-wider text-[#2ecc71]">
+              <FileText size={13} />
+              Career &amp; Resume
+            </div>
             <div className="flex items-center gap-3">
-              <div className="w-1.5 h-6 bg-[#2ecc71] rounded-full" />
-              <h2 className="text-2xl font-bold dark:text-white text-slate-900 tracking-tight">
-                Professional Experience Timeline
+              <div className="w-1.5 h-8 bg-[#2ecc71] rounded-full" />
+              <h2 className="text-3xl sm:text-4xl font-black dark:text-white text-slate-900 tracking-tight">
+                Experience Timeline
               </h2>
             </div>
-            <span className="text-xs font-mono dark:text-slate-400 text-slate-500">
-              August 2026 – Aug 2025 Career History
-            </span>
           </div>
+          <span className="text-xs font-mono dark:text-slate-400 text-slate-500">
+            August 2025 – August 2026 Career History
+          </span>
+        </div>
 
           <div className="relative border-l-2 dark:border-white/10 border-slate-200 pl-6 sm:pl-8 ml-2 sm:ml-4 space-y-8">
             {projects.map((exp) => (
@@ -499,8 +474,7 @@ export default function Portfolio({ initialTab = "projects" }: PortfolioProps) {
               </div>
             ))}
           </div>
-        </div>
-      )}
-    </section>
+      </section>
+    </>
   );
 }
