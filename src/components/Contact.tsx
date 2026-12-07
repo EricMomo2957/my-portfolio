@@ -73,7 +73,11 @@ export default function Contact() {
   };
 
   return (
-    <section className="p-6 md:p-10 max-w-6xl mx-auto space-y-12 relative">
+    <section
+      id="contact"
+      tabIndex={-1}
+      className="py-14 sm:py-16 md:py-20 px-4 sm:px-6 md:px-10 max-w-6xl mx-auto space-y-12 relative focus:outline-none"
+    >
       {/* Copy Toast Notification Banner */}
       {copiedField && (
         <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-8 sm:bottom-8 z-50 bg-[#2ecc71] text-slate-950 px-5 py-3 rounded-2xl font-black text-xs shadow-2xl flex items-center justify-center gap-2.5 animate-in slide-in-from-bottom-5 duration-300 border border-slate-950/10 text-center">
