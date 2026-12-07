@@ -102,7 +102,11 @@ export default function AboutMe() {
   };
 
   return (
-    <section className="p-4 sm:p-6 md:p-10 max-w-6xl mx-auto space-y-10 relative">
+    <section
+      id="about"
+      tabIndex={-1}
+      className="py-14 sm:py-16 md:py-20 px-4 sm:px-6 md:px-10 max-w-6xl mx-auto space-y-10 relative focus:outline-none"
+    >
       
       {/* Background Subtle Tech Watermarks */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none select-none opacity-[0.03] dark:opacity-[0.05] font-mono text-sm leading-none flex flex-wrap gap-12 p-8 justify-between">
@@ -122,9 +126,9 @@ export default function AboutMe() {
 
       {/* Main Centered Header */}
       <div className="text-center space-y-3 relative z-10 max-w-2xl mx-auto">
-        <h1 className="text-4xl sm:text-5xl font-black dark:text-white text-slate-900 tracking-tight">
+        <h2 className="text-4xl sm:text-5xl font-black dark:text-white text-slate-900 tracking-tight">
           About Me
-        </h1>
+        </h2>
         <p className="dark:text-slate-400 text-slate-600 text-xs sm:text-sm md:text-base leading-relaxed">
           Full-Stack Developer & Design Associate dedicated to creating intuitive, responsive web applications with clean, modern code.
         </p>
