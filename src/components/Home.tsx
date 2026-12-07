@@ -1,24 +1,22 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowRight, Send } from "lucide-react";
+import { ArrowRight, ChevronDown, Send } from "lucide-react";
 import { FaGithub, FaLinkedin, FaTwitter, FaInstagram } from "react-icons/fa";
 
-interface HomeProps {
-  setActiveView: (view: string) => void;
-  isDark?: boolean;
-  toggleDarkMode?: () => void;
-}
-
-export default function HomeView({ setActiveView }: HomeProps) {
+export default function HomeView() {
   return (
-    <div className="min-h-[calc(100vh-7.5rem)] dark:text-white text-slate-900 flex flex-col justify-between p-4 lg:p-6 max-w-6xl mx-auto my-0 relative">
+    <section
+      id="home"
+      tabIndex={-1}
+      className="min-h-[calc(100vh-5rem)] dark:text-white text-slate-900 flex flex-col justify-between py-6 px-4 lg:px-6 max-w-6xl mx-auto relative focus:outline-none"
+    >
       {/* Ambient Deep Emerald Glow Accent */}
       <div className="absolute top-10 left-10 w-96 h-96 bg-[#2ecc71]/10 dark:bg-[#10b981]/15 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-10 right-10 w-80 h-80 bg-[#10b981]/10 dark:bg-[#059669]/15 rounded-full blur-3xl pointer-events-none" />
 
       {/* Main Hero Banner */}
-      <main className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center my-auto py-4 relative z-10">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center my-auto py-4 relative z-10">
         {/* Left Column: Text & Call to Action */}
         <div className="lg:col-span-7 space-y-4 lg:space-y-5">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#2ecc71]/40 bg-[#2ecc71]/10 text-[#2ecc71] text-[11px] font-extrabold uppercase tracking-widest shadow-sm">
@@ -36,26 +34,26 @@ export default function HomeView({ setActiveView }: HomeProps) {
 
           {/* Action Buttons */}
           <div className="flex flex-wrap items-center gap-3 pt-2">
-            <button 
-              onClick={() => setActiveView("Portfolio")}
-              className="bg-[#2ecc71] hover:bg-[#27ae60] text-slate-950 font-bold px-7 py-3 rounded-full text-xs md:text-sm flex items-center gap-2 transition-all shadow-xl shadow-[#2ecc71]/20 hover:scale-105 active:scale-95 cursor-pointer"
+            <a
+              href="#projects"
+              className="bg-[#2ecc71] hover:bg-[#27ae60] text-slate-950 font-bold px-7 py-3 rounded-full text-xs md:text-sm flex items-center gap-2 transition-all shadow-xl shadow-[#2ecc71]/20 hover:scale-105 active:scale-95"
             >
               View Projects <ArrowRight size={16} />
-            </button>
+            </a>
 
-            <button 
-              onClick={() => setActiveView("Resume")}
-              className="dark:bg-white/10 bg-slate-100 hover:bg-slate-200 dark:hover:bg-white/20 font-bold px-7 py-3 rounded-full text-xs md:text-sm transition-all active:scale-95 cursor-pointer border dark:border-white/10 border-slate-200"
+            <a
+              href="#experience"
+              className="dark:bg-white/10 bg-white hover:bg-slate-100 dark:hover:bg-white/20 font-bold px-7 py-3 rounded-full text-xs md:text-sm transition-all active:scale-95 border dark:border-white/10 border-slate-200 shadow-xs"
             >
               View Resume
-            </button>
+            </a>
 
-            <button 
-              onClick={() => setActiveView("Contact")}
-              className="border border-[#2ecc71]/50 text-[#2ecc71] hover:bg-[#2ecc71]/10 font-bold px-7 py-3 rounded-full text-xs md:text-sm transition-all active:scale-95 cursor-pointer flex items-center gap-2"
+            <a
+              href="#contact"
+              className="border border-[#2ecc71]/50 text-[#2ecc71] hover:bg-[#2ecc71]/10 font-bold px-7 py-3 rounded-full text-xs md:text-sm transition-all active:scale-95 flex items-center gap-2"
             >
               <Send size={14} /> Let&apos;s Talk
-            </button>
+            </a>
           </div>
         </div>
 
@@ -64,10 +62,10 @@ export default function HomeView({ setActiveView }: HomeProps) {
           <div className="relative w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80">
             {/* Circular Image Container */}
             <div className="w-full h-full rounded-full overflow-hidden border-4 border-[#2ecc71]/40 shadow-2xl relative dark:bg-slate-900 bg-slate-100 hover:border-[#2ecc71] transition-colors duration-500">
-              <Image 
-                src="/images/daddy_manhwa.jpg" 
-                alt="Eric Dominic Momo" 
-                fill 
+              <Image
+                src="/images/daddy_manhwa.jpg"
+                alt="Eric Dominic Momo"
+                fill
                 sizes="(max-width: 768px) 280px, 320px"
                 className="object-cover object-top hover:scale-105 transition-transform duration-700"
                 priority
@@ -75,28 +73,34 @@ export default function HomeView({ setActiveView }: HomeProps) {
             </div>
           </div>
         </div>
-      </main>
+      </div>
 
-      {/* Footer */}
-      <footer className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t dark:border-white/10 border-slate-200/80 text-xs dark:text-slate-400 text-slate-500 font-medium relative z-10">
-        <p>© 2026 Eric Dominic Momo. All rights reserved.</p>
+      {/* Bottom Hero Strip: Scroll Prompt + Social Icons */}
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t dark:border-white/10 border-slate-200/80 text-xs dark:text-slate-400 text-slate-500 font-medium relative z-10">
+        <a
+          href="#about"
+          className="inline-flex items-center gap-2 hover:text-[#2ecc71] transition-colors"
+        >
+          <span>Scroll down to explore</span>
+          <ChevronDown size={15} className="animate-bounce text-[#2ecc71]" />
+        </a>
 
         {/* Social Icons */}
         <div className="flex items-center gap-4 dark:text-slate-300 text-slate-600">
-          <a href="https://github.com/EricMomo2957" target="_blank" rel="noopener noreferrer" className="hover:text-[#2ecc71] transition-colors" title="GitHub">
+          <a href="https://github.com/EricMomo2957" target="_blank" rel="noopener noreferrer" className="hover:text-[#2ecc71] transition-colors" title="GitHub" aria-label="GitHub">
             <FaGithub size={17} />
           </a>
-          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="hover:text-[#2ecc71] transition-colors" title="LinkedIn">
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="hover:text-[#2ecc71] transition-colors" title="LinkedIn" aria-label="LinkedIn">
             <FaLinkedin size={17} />
           </a>
-          <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="hover:text-[#2ecc71] transition-colors" title="Twitter">
+          <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="hover:text-[#2ecc71] transition-colors" title="Twitter" aria-label="Twitter">
             <FaTwitter size={17} />
           </a>
-          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="hover:text-[#2ecc71] transition-colors" title="Instagram">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="hover:text-[#2ecc71] transition-colors" title="Instagram" aria-label="Instagram">
             <FaInstagram size={17} />
           </a>
         </div>
-      </footer>
-    </div>
+      </div>
+    </section>
   );
 }
