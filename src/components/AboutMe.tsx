@@ -18,7 +18,6 @@ import {
   ArrowUpRight,
   ShieldCheck,
   Terminal,
-  Database,
   Briefcase,
   Network
 } from "lucide-react";
@@ -237,8 +236,8 @@ export default function AboutMe() {
 
           {/* Asymmetric 12-Column Editorial Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Left Column (7 cols): Craft Narrative, Milestones, Capability Bar & Experience Highlights */}
-            <div className="lg:col-span-7 space-y-8">
+            {/* Left Column (7 cols): Craft Narrative, Experience Highlights & Key Accolades */}
+            <div className="lg:col-span-7 space-y-6">
               <div className="space-y-4">
                 <div className="flex items-center gap-2 font-mono text-xs font-bold text-[#2563eb] dark:text-cyan-400">
                   <span className="text-[#2563eb] dark:text-[#2ecc71]">&gt;_</span>
@@ -252,81 +251,6 @@ export default function AboutMe() {
                 <p className="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300 text-justify [text-align-last:left]">
                   I am <strong className="text-[#141923] dark:text-white font-bold">Eric Dominic Momo</strong>, an Information Technology graduate specializing in full-stack development, responsive UI design, and automated database workflows. Ever since writing my first line of code at the <strong className="text-[#141923] dark:text-white font-bold">University of Cebu – Main Campus</strong>, I have merged technical backend logic with clean visual design.
                 </p>
-              </div>
-
-              {/* Core Engineering Milestones (Architectural Stacked Rows) */}
-              <div className="space-y-3">
-                <h4 className="text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-[#2563eb] dark:text-[#2ecc71]">
-                  Core Engineering Milestones:
-                </h4>
-
-                <div className="rounded-xl border border-slate-200/90 dark:border-white/10 divide-y divide-slate-200/80 dark:divide-white/10 bg-[#f8f9fb] dark:bg-white/[0.02] overflow-hidden">
-                  <div className="p-4 space-y-1.5">
-                    <div className="flex flex-wrap items-center justify-between gap-2 font-bold text-xs text-[#141923] dark:text-white">
-                      <span className="flex items-center gap-2 text-[#2563eb] dark:text-emerald-400 font-mono">
-                        <Terminal size={14} /> KATD Solutions &amp; Loan System Backend
-                      </span>
-                      <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400">June – August 2026</span>
-                    </div>
-                    <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                      Co-founded KATD Solutions; architected the backend API in <strong className="text-[#141923] dark:text-emerald-400">Node.js, Express &amp; PostgreSQL</strong> for the UC METC Campus loan monitoring system, automating Flat-Rate and Diminishing Balance interest schedules.
-                    </p>
-                  </div>
-
-                  <div className="p-4 space-y-1.5">
-                    <div className="flex flex-wrap items-center justify-between gap-2 font-bold text-xs text-[#141923] dark:text-white">
-                      <span className="flex items-center gap-2 text-[#2563eb] dark:text-blue-400 font-mono">
-                        <Wrench size={14} /> CoreLogic Internship &amp; MentorLog
-                      </span>
-                      <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400">February – May 2026</span>
-                    </div>
-                    <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                      Maintained client websites in <strong className="text-[#141923] dark:text-blue-400">WordPress &amp; Elementor</strong> and designed graphic assets in Canva/Photoshop, while independently developing <strong className="text-[#141923] dark:text-blue-400">MentorLog</strong> (React 19/MySQL) to automate OJT attendance tracking.
-                    </p>
-                  </div>
-
-                  <div className="p-4 space-y-1.5">
-                    <div className="flex flex-wrap items-center justify-between gap-2 font-bold text-xs text-[#141923] dark:text-white">
-                      <span className="flex items-center gap-2 text-[#2563eb] dark:text-purple-400 font-mono">
-                        <Layers size={14} /> Capstone Leadership (ChronoNav)
-                      </span>
-                      <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400">Aug – Dec 2025</span>
-                    </div>
-                    <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                      Served as Lead Developer orchestrating the team&apos;s Git/GitHub repository and integrated <strong className="text-[#141923] dark:text-purple-400">Tesseract OCR</strong> to convert printed student study load schedules into interactive campus navigation routes.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* 3 Capability Pillars */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div className="p-3.5 rounded-lg bg-[#f8f9fb] dark:bg-white/[0.03] border border-slate-200/90 dark:border-white/10">
-                  <div className="flex items-center gap-2 text-xs font-bold text-[#141923] dark:text-white">
-                    <Code2 size={15} className="text-[#2563eb] dark:text-[#2ecc71]" /> Full-Stack Dev
-                  </div>
-                  <span className="text-[11px] text-slate-500 dark:text-slate-400 font-mono mt-1 block">
-                    Node.js, Express &amp; React
-                  </span>
-                </div>
-
-                <div className="p-3.5 rounded-lg bg-[#f8f9fb] dark:bg-white/[0.03] border border-slate-200/90 dark:border-white/10">
-                  <div className="flex items-center gap-2 text-xs font-bold text-[#141923] dark:text-white">
-                    <Palette size={15} className="text-[#2563eb] dark:text-rose-400" /> UI/UX &amp; Design
-                  </div>
-                  <span className="text-[11px] text-slate-500 dark:text-slate-400 font-mono mt-1 block">
-                    Figma, Canva &amp; Photoshop
-                  </span>
-                </div>
-
-                <div className="p-3.5 rounded-lg bg-[#f8f9fb] dark:bg-white/[0.03] border border-slate-200/90 dark:border-white/10">
-                  <div className="flex items-center gap-2 text-xs font-bold text-[#141923] dark:text-white">
-                    <Database size={15} className="text-[#2563eb] dark:text-cyan-400" /> APIs &amp; DBs
-                  </div>
-                  <span className="text-[11px] text-slate-500 dark:text-slate-400 font-mono mt-1 block">
-                    PostgreSQL, MySQL &amp; REST
-                  </span>
-                </div>
               </div>
 
               {/* Experience Highlights Card */}
@@ -381,10 +305,44 @@ export default function AboutMe() {
                   </div>
                 </div>
               </div>
+
+              {/* Key Accolades & Accreditations 2x2 Architectural Grid */}
+              <div className="p-6 rounded-xl bg-[#f8f9fb] dark:bg-white/[0.02] border border-slate-200/90 dark:border-white/10 space-y-4">
+                <div className="flex items-center gap-2 font-mono text-xs font-bold text-[#2563eb] dark:text-[#2ecc71]">
+                  <Award size={15} />
+                  <span className="tracking-[0.16em] uppercase">KEY ACCOLADES &amp; ACCREDITATIONS</span>
+                </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  <div className="p-3.5 rounded-lg bg-white dark:bg-white/[0.03] border border-slate-200/90 dark:border-white/10 space-y-1">
+                    <div className="text-base font-black text-[#141923] dark:text-amber-400">CCNAv7</div>
+                    <div className="text-xs text-slate-700 dark:text-slate-300 font-semibold">Cisco Certified (SRWE &amp; ITN)</div>
+                    <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">Routing &amp; Switching</div>
+                  </div>
+
+                  <div className="p-3.5 rounded-lg bg-white dark:bg-white/[0.03] border border-slate-200/90 dark:border-white/10 space-y-1">
+                    <div className="text-base font-black text-[#2563eb] dark:text-cyan-400">ChronoNav</div>
+                    <div className="text-xs text-slate-700 dark:text-slate-300 font-semibold">Capstone Lead Developer</div>
+                    <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">OCR Schedule Extraction</div>
+                  </div>
+
+                  <div className="p-3.5 rounded-lg bg-white dark:bg-white/[0.03] border border-slate-200/90 dark:border-white/10 space-y-1">
+                    <div className="text-base font-black text-[#2563eb] dark:text-[#2ecc71]">3+ Systems</div>
+                    <div className="text-xs text-slate-700 dark:text-slate-300 font-semibold">Production &amp; In-House</div>
+                    <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">Full-Stack Deployments</div>
+                  </div>
+
+                  <div className="p-3.5 rounded-lg bg-white dark:bg-white/[0.03] border border-slate-200/90 dark:border-white/10 space-y-1">
+                    <div className="text-base font-black text-[#141923] dark:text-purple-400">KATD Solutions</div>
+                    <div className="text-xs text-slate-700 dark:text-slate-300 font-semibold">Co-Founder &amp; Systems Lead</div>
+                    <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">Cooperative FinTech</div>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            {/* Right Column (5 cols): Sage Editorial Education Card + Accolades Grid */}
-            <div className="lg:col-span-5 space-y-6">
+            {/* Right Column (5 cols): Sage Editorial Education Card */}
+            <div className="lg:col-span-5">
               {/* Sage-Slate Architectural Feature Card (echoes sage green panel in reference photo) */}
               <div className="p-6 sm:p-7 rounded-xl bg-[#9aa797] text-white dark:bg-[#0b1b13] border border-[#8b9888] dark:border-emerald-500/20 shadow-sm space-y-6">
                 <div className="space-y-3">
@@ -437,40 +395,6 @@ export default function AboutMe() {
                   <p className="text-xs text-white/90 dark:text-slate-300 leading-relaxed">
                     Open for full-time IT roles, Associate Web Developer, Design Associate, and freelance full-stack projects.
                   </p>
-                </div>
-              </div>
-
-              {/* Key Accolades & Accreditations 2x2 Architectural Grid */}
-              <div className="p-6 rounded-xl bg-[#f8f9fb] dark:bg-white/[0.02] border border-slate-200/90 dark:border-white/10 space-y-4">
-                <div className="flex items-center gap-2 font-mono text-xs font-bold text-[#2563eb] dark:text-[#2ecc71]">
-                  <Award size={15} />
-                  <span className="tracking-[0.16em] uppercase">KEY ACCOLADES &amp; ACCREDITATIONS</span>
-                </div>
-
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="p-3.5 rounded-lg bg-white dark:bg-white/[0.03] border border-slate-200/90 dark:border-white/10 space-y-1">
-                    <div className="text-base font-black text-[#141923] dark:text-amber-400">CCNAv7</div>
-                    <div className="text-xs text-slate-700 dark:text-slate-300 font-semibold">Cisco Certified (SRWE &amp; ITN)</div>
-                    <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">Routing &amp; Switching</div>
-                  </div>
-
-                  <div className="p-3.5 rounded-lg bg-white dark:bg-white/[0.03] border border-slate-200/90 dark:border-white/10 space-y-1">
-                    <div className="text-base font-black text-[#2563eb] dark:text-cyan-400">ChronoNav</div>
-                    <div className="text-xs text-slate-700 dark:text-slate-300 font-semibold">Capstone Lead Developer</div>
-                    <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">OCR Schedule Extraction</div>
-                  </div>
-
-                  <div className="p-3.5 rounded-lg bg-white dark:bg-white/[0.03] border border-slate-200/90 dark:border-white/10 space-y-1">
-                    <div className="text-base font-black text-[#2563eb] dark:text-[#2ecc71]">3+ Systems</div>
-                    <div className="text-xs text-slate-700 dark:text-slate-300 font-semibold">Production &amp; In-House</div>
-                    <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">Full-Stack Deployments</div>
-                  </div>
-
-                  <div className="p-3.5 rounded-lg bg-white dark:bg-white/[0.03] border border-slate-200/90 dark:border-white/10 space-y-1">
-                    <div className="text-base font-black text-[#141923] dark:text-purple-400">KATD Solutions</div>
-                    <div className="text-xs text-slate-700 dark:text-slate-300 font-semibold">Co-Founder &amp; Systems Lead</div>
-                    <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">Cooperative FinTech</div>
-                  </div>
                 </div>
               </div>
             </div>
