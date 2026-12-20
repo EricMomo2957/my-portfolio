@@ -338,28 +338,64 @@ export function ExperienceTimeline() {
               }`}
             >
               <div className="grid grid-cols-1 lg:grid-cols-12">
-                {/* Left Meta & Preview Column (4 cols) */}
-                <div className="lg:col-span-4 p-6 bg-[#f7f9fb] dark:bg-white/[0.02] border-b lg:border-b-0 lg:border-r border-slate-200/80 dark:border-white/10 flex flex-col justify-between gap-5">
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-2xl font-black font-mono text-slate-300 dark:text-white/15 leading-none">
+                {/* Left Preview & Meta Column (4 cols) */}
+                <div className="lg:col-span-4 p-6 bg-[#f7f9fb] dark:bg-white/[0.02] border-b lg:border-b-0 lg:border-r border-slate-200/80 dark:border-white/10 flex flex-col gap-5">
+                  {/* Top Framed Preview Photo */}
+                  <div className="relative">
+                    {exp.liveUrl || exp.githubUrl ? (
+                      <a
+                        href={exp.liveUrl || exp.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="relative w-full aspect-[16/10] rounded-lg overflow-hidden border border-slate-200/90 dark:border-white/10 group/thumb shadow-sm block bg-slate-200 dark:bg-slate-900"
+                      >
+                        <Image
+                          src={exp.image}
+                          alt={exp.title}
+                          fill
+                          sizes="(max-width: 1024px) 100vw, 340px"
+                          className="object-cover object-top group-hover/thumb:scale-105 transition-transform duration-500"
+                        />
+                        <div className="absolute inset-0 bg-[#141923]/55 opacity-0 group-hover/thumb:opacity-100 transition-opacity flex items-center justify-center">
+                          <span className="px-3 py-1.5 rounded-md bg-white text-[#141923] dark:bg-[#2ecc71] dark:text-slate-950 text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-md">
+                            {exp.liveUrl ? "Open Live App" : "View Code"} <ExternalLink size={11} />
+                          </span>
+                        </div>
+                      </a>
+                    ) : (
+                      <div className="relative w-full aspect-[16/10] rounded-lg overflow-hidden border border-slate-200/90 dark:border-white/10 shadow-sm bg-slate-200 dark:bg-slate-900">
+                        <Image
+                          src={exp.image}
+                          alt={exp.title}
+                          fill
+                          sizes="(max-width: 1024px) 100vw, 340px"
+                          className="object-cover object-top"
+                        />
+                      </div>
+                    )}
+
+                    {/* Index & Latest Badge Overlay */}
+                    <div className="absolute top-2.5 left-2.5 pointer-events-none flex items-center gap-1.5">
+                      <span className="px-2 py-0.5 rounded bg-[#141923]/85 text-white text-[10px] font-mono font-bold tracking-wider">
                         0{idx + 1}
                       </span>
-                      <div className="flex flex-wrap gap-1.5 justify-end">
-                        {exp.isLatest && (
-                          <span className="px-2 py-0.5 rounded text-[10px] bg-[#2563eb]/10 text-[#2563eb] dark:bg-[#2ecc71]/15 dark:text-[#2ecc71] font-bold uppercase tracking-wider border border-[#2563eb]/20 dark:border-[#2ecc71]/25">
-                            Latest Project
-                          </span>
-                        )}
-                        {exp.projectType && (
-                          <span className="px-2 py-0.5 rounded text-[10px] bg-white dark:bg-white/[0.04] text-slate-600 dark:text-slate-400 font-mono border border-slate-200 dark:border-white/10">
-                            {exp.projectType}
-                          </span>
-                        )}
-                      </div>
+                      {exp.isLatest && (
+                        <span className="px-2 py-0.5 rounded bg-[#2563eb] dark:bg-[#2ecc71] text-white dark:text-slate-950 text-[10px] font-bold uppercase tracking-wider shadow-xs">
+                          Latest Project
+                        </span>
+                      )}
                     </div>
+                  </div>
 
-                    <div className="space-y-1">
+                  {/* Role, Company, Date & Project Type */}
+                  <div className="space-y-2.5">
+                    {exp.projectType && (
+                      <span className="inline-block px-2.5 py-0.5 rounded text-[10px] bg-white dark:bg-white/[0.04] text-slate-600 dark:text-slate-400 font-mono border border-slate-200 dark:border-white/10">
+                        {exp.projectType}
+                      </span>
+                    )}
+
+                    <div className="space-y-1.5">
                       <p className="text-xs font-bold font-mono text-[#2563eb] dark:text-[#2ecc71]">
                         {exp.role}
                       </p>
@@ -374,63 +410,45 @@ export function ExperienceTimeline() {
                     </div>
                   </div>
 
-                  {/* Preview Thumbnail */}
-                  <div className="space-y-3">
-                    {exp.liveUrl || exp.githubUrl ? (
+                  {/* Tech Stack Pills */}
+                  <div className="pt-3 border-t border-slate-200/80 dark:border-white/10 space-y-2">
+                    <p className="text-[10px] font-mono font-bold uppercase tracking-[0.15em] text-slate-500 dark:text-slate-400">
+                      Tech Stack
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {exp.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="text-[10px] px-2 py-0.5 rounded bg-white dark:bg-white/[0.04] text-slate-700 dark:text-slate-300 font-mono border border-slate-200/90 dark:border-white/10"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Action Links */}
+                  <div className="flex flex-wrap items-center gap-2 pt-1 mt-auto">
+                    {exp.liveUrl && (
                       <a
-                        href={exp.liveUrl || exp.githubUrl}
+                        href={exp.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="relative w-full h-40 rounded-lg overflow-hidden border border-slate-200 dark:border-white/10 group/thumb shadow-xs block"
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md bg-[#2563eb] hover:bg-[#1d4ed8] text-white dark:bg-[#2ecc71] dark:hover:bg-[#27ae60] dark:text-slate-950 text-[11px] font-bold uppercase tracking-wider transition-colors"
                       >
-                        <Image
-                          src={exp.image}
-                          alt={exp.title}
-                          fill
-                          sizes="(max-width: 1024px) 100vw, 320px"
-                          className="object-cover group-hover/thumb:scale-105 transition-transform duration-500"
-                        />
-                        <div className="absolute inset-0 bg-[#141923]/55 opacity-0 group-hover/thumb:opacity-100 transition-opacity flex items-center justify-center">
-                          <span className="px-3 py-1.5 rounded-md bg-white text-[#141923] dark:bg-[#2ecc71] dark:text-slate-950 text-[11px] font-bold uppercase tracking-wider flex items-center gap-1.5">
-                            {exp.liveUrl ? "Open Live App" : "View Code"} <ExternalLink size={11} />
-                          </span>
-                        </div>
+                        <Globe size={13} /> Live Demo <ExternalLink size={11} />
                       </a>
-                    ) : (
-                      <div className="relative w-full h-40 rounded-lg overflow-hidden border border-slate-200 dark:border-white/10 shadow-xs">
-                        <Image
-                          src={exp.image}
-                          alt={exp.title}
-                          fill
-                          sizes="(max-width: 1024px) 100vw, 320px"
-                          className="object-cover"
-                        />
-                      </div>
                     )}
-
-                    {/* Action Links */}
-                    <div className="flex flex-wrap items-center gap-2">
-                      {exp.liveUrl && (
-                        <a
-                          href={exp.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md bg-[#2563eb] hover:bg-[#1d4ed8] text-white dark:bg-[#2ecc71] dark:hover:bg-[#27ae60] dark:text-slate-950 text-[11px] font-bold uppercase tracking-wider transition-colors"
-                        >
-                          <Globe size={13} /> Live Demo <ExternalLink size={11} />
-                        </a>
-                      )}
-                      {exp.githubUrl && (
-                        <a
-                          href={exp.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md bg-white hover:bg-slate-100 dark:bg-white/5 dark:hover:bg-white/10 text-[#141923] dark:text-slate-200 text-[11px] font-semibold uppercase tracking-wider border border-slate-300/80 dark:border-white/10 transition-colors"
-                        >
-                          <FaGithub size={13} /> Source Code
-                        </a>
-                      )}
-                    </div>
+                    {exp.githubUrl && (
+                      <a
+                        href={exp.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md bg-white hover:bg-slate-100 dark:bg-white/5 dark:hover:bg-white/10 text-[#141923] dark:text-slate-200 text-[11px] font-semibold uppercase tracking-wider border border-slate-300/80 dark:border-white/10 transition-colors"
+                      >
+                        <FaGithub size={13} /> Source Code
+                      </a>
+                    )}
                   </div>
                 </div>
 
