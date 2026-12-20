@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import HomeView from "@/components/Home";
 import AboutMe from "@/components/AboutMe";
 import { FeaturedProjects, ExperienceTimeline } from "@/components/Portfolio";
+import Certifications from "@/components/Certifications";
 import Contact from "@/components/Contact";
 import WaveBackground from "@/components/WaveBackground";
 import CursorSpotlight from "@/components/CursorSpotlight";
@@ -57,12 +58,13 @@ export default function Home() {
         toggleDarkMode={mounted ? toggleDarkMode : undefined}
       />
 
-      {/* Alternating Editorial Bands: Hero (Cool Silver) → Projects (White) → Services & About (Mist / White) → Experience (Mist) → Contact (White) */}
+      {/* Alternating Editorial Bands: Hero → Projects → Services & About → Experience → Certifications → Contact */}
       <main className="flex-1 w-full relative z-10">
         <HomeView />
         <FeaturedProjects />
         <AboutMe />
         <ExperienceTimeline />
+        <Certifications />
         <Contact />
       </main>
 

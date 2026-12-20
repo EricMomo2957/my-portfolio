@@ -13,6 +13,7 @@ const navItems = [
   { label: "Projects", id: "projects" },
   { label: "About", id: "about" },
   { label: "Experience", id: "experience" },
+  { label: "Certifications", id: "certifications" },
   { label: "Contact", id: "contact" }
 ];
 
@@ -104,7 +105,7 @@ export default function Header({ isDark = true, toggleDarkMode }: HeaderProps) {
         {/* Clean Uppercase Underline Desktop Navigation */}
         <nav
           aria-label="Primary navigation"
-          className="scrollspy-nav hidden lg:flex items-center gap-7"
+          className="scrollspy-nav hidden lg:flex items-center gap-5 xl:gap-7"
         >
           {navItems.map((item) => {
             const isFallbackActive = fallbackActiveId === item.id;

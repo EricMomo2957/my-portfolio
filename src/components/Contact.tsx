@@ -74,7 +74,7 @@ export default function Contact() {
     <section
       id="contact"
       tabIndex={-1}
-      className="w-full bg-white/95 dark:bg-[#08130e]/90 focus:outline-none relative"
+      className="w-full bg-[#eef1f5]/90 dark:bg-[#060e0a]/90 focus:outline-none relative"
     >
       {/* Copy Toast Notification Banner */}
       {copiedField && (
@@ -183,7 +183,7 @@ export default function Contact() {
           <div className="lg:col-span-7">
             <form
               onSubmit={handleSubmit}
-              className="h-full bg-[#f8f9fb] dark:bg-[#0b1611] p-7 sm:p-9 rounded-xl border border-slate-200/90 dark:border-white/10 shadow-xs flex flex-col justify-between space-y-6"
+              className="h-full bg-white dark:bg-[#0b1611] p-7 sm:p-9 rounded-xl border border-slate-200/90 dark:border-white/10 shadow-xs flex flex-col justify-between space-y-6"
             >
               <div className="space-y-6">
                 <div className="flex items-center gap-2.5 border-b border-slate-200 dark:border-white/10 pb-4">
