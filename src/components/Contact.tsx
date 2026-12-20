@@ -143,7 +143,7 @@ export default function Contact() {
                     <FaGithub size={14} /> GitHub (@EricMomo2957) <ExternalLink size={11} />
                   </a>
                   <a
-                    href="https://linkedin.com"
+                    href="https://www.linkedin.com/in/eric-dominic-momo-4629373a2/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 bg-[#f8f9fb] hover:border-[#2563eb]/50 hover:text-[#2563eb] dark:bg-white/5 dark:hover:bg-white/10 dark:hover:text-[#2ecc71] border border-slate-200/90 dark:border-white/10 px-3.5 py-2 rounded-md text-xs font-bold text-[#141923] dark:text-white transition-all"

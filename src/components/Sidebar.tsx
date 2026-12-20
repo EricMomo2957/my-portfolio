@@ -50,7 +50,7 @@ export default function Sidebar({ activeView, setActiveView, isDark = true, togg
         {/* Social Icons Row */}
         <div className="flex gap-2 mt-4">
           <SocialIcon icon={<FaTwitter className="text-xs" />} href="#" />
-          <SocialIcon icon={<FaLinkedin className="text-xs" />} href="#" />
+          <SocialIcon icon={<FaLinkedin className="text-xs" />} href="https://www.linkedin.com/in/eric-dominic-momo-4629373a2/" />
           <SocialIcon icon={<FaGithub className="text-xs" />} href="https://github.com/EricMomo2957" />
         </div>
       </div>

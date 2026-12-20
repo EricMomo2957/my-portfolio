@@ -76,7 +76,7 @@ export default function Home() {
             <a href="https://github.com/EricMomo2957" target="_blank" rel="noopener noreferrer" className="hover:text-[#2563eb] dark:hover:text-[#2ecc71] transition-colors" title="GitHub" aria-label="GitHub">
               <FaGithub size={17} />
             </a>
-            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="hover:text-[#2563eb] dark:hover:text-[#2ecc71] transition-colors" title="LinkedIn" aria-label="LinkedIn">
+            <a href="https://www.linkedin.com/in/eric-dominic-momo-4629373a2/" target="_blank" rel="noopener noreferrer" className="hover:text-[#2563eb] dark:hover:text-[#2ecc71] transition-colors" title="LinkedIn" aria-label="LinkedIn">
               <FaLinkedin size={17} />
             </a>
             <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="hover:text-[#2563eb] dark:hover:text-[#2ecc71] transition-colors" title="Twitter" aria-label="Twitter">
