@@ -486,10 +486,10 @@ export function ExperienceTimeline() {
                     </ul>
                   </div>
 
-                  {/* Project Outcome Callout (Sage editorial tint in light mode, emerald in dark mode) */}
+                  {/* Project Outcome Callout */}
                   {exp.outcome && (
-                    <div className="p-4 rounded-lg bg-[#9aa797]/20 dark:bg-emerald-950/25 border border-[#9aa797]/45 dark:border-emerald-500/25 text-xs sm:text-[13px] text-[#1f2923] dark:text-emerald-200/90 leading-relaxed">
-                      <strong className="text-[#141923] dark:text-[#2ecc71] font-bold uppercase tracking-wider text-[11px] block mb-1">
+                    <div className="p-4 rounded-lg bg-[#eef3fc]/70 dark:bg-emerald-950/25 border border-[#2563eb]/20 dark:border-emerald-500/25 border-l-4 border-l-[#2563eb] dark:border-l-[#2ecc71] text-xs sm:text-[13px] text-slate-700 dark:text-emerald-200/90 leading-relaxed">
+                      <strong className="text-[#2563eb] dark:text-[#2ecc71] font-bold uppercase tracking-wider text-[11px] block mb-1">
                         Project Outcome
                       </strong>
                       <span>{exp.outcome}</span>

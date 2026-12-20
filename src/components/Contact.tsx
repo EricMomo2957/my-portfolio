@@ -86,17 +86,17 @@ export default function Contact() {
 
       <div className="max-w-6xl mx-auto px-6 md:px-10 py-16 md:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          {/* Left Sage-Slate Architectural Contact Panel (echoes reference photo's sage editorial card) */}
-          <div className="lg:col-span-5 rounded-xl p-7 sm:p-8 bg-[#9aa797] text-white dark:bg-[#0b1611] dark:text-slate-100 border border-[#8b9888] dark:border-white/10 shadow-sm flex flex-col justify-between gap-8">
+          {/* Left Clean Modern Architectural Contact Panel */}
+          <div className="lg:col-span-5 rounded-xl p-7 sm:p-8 bg-white dark:bg-[#0b1611] text-[#141923] dark:text-slate-100 border border-slate-200/90 dark:border-white/10 border-t-2 border-t-[#2563eb] dark:border-t-[#2ecc71] shadow-xs flex flex-col justify-between gap-8">
             <div className="space-y-6">
               <div className="space-y-2.5">
-                <p className="text-[10px] font-mono font-bold uppercase tracking-[0.22em] text-white/80 dark:text-[#2ecc71]">
+                <p className="text-[10px] font-mono font-bold uppercase tracking-[0.22em] text-[#2563eb] dark:text-[#2ecc71]">
                   Direct Contact
                 </p>
-                <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-white">
+                <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-[#141923] dark:text-white">
                   Get In Touch
                 </h2>
-                <p className="text-white/90 dark:text-slate-400 text-xs sm:text-sm leading-relaxed">
+                <p className="text-slate-600 dark:text-slate-400 text-xs sm:text-sm leading-relaxed">
                   Have a project in mind, a Design Associate opportunity, or just want to say hi? Feel free to reach out. I&apos;m always open to discussing new software engineering roles.
                 </p>
               </div>
@@ -127,10 +127,10 @@ export default function Contact() {
               </div>
             </div>
 
-            <div className="space-y-5 pt-5 border-t border-white/20 dark:border-white/10">
+            <div className="space-y-5 pt-5 border-t border-slate-200/80 dark:border-white/10">
               {/* Social Profiles */}
               <div className="space-y-2.5">
-                <p className="text-white/75 dark:text-slate-400 text-[10px] font-mono font-bold uppercase tracking-[0.2em]">
+                <p className="text-slate-500 dark:text-slate-400 text-[10px] font-mono font-bold uppercase tracking-[0.2em]">
                   Connect Online
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -138,7 +138,7 @@ export default function Contact() {
                     href="https://github.com/EricMomo2957"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 dark:bg-white/5 dark:hover:bg-white/10 border border-white/25 dark:border-white/10 px-3.5 py-2 rounded-md text-xs font-bold text-white transition-all"
+                    className="inline-flex items-center gap-2 bg-[#f8f9fb] hover:border-[#2563eb]/50 hover:text-[#2563eb] dark:bg-white/5 dark:hover:bg-white/10 dark:hover:text-[#2ecc71] border border-slate-200/90 dark:border-white/10 px-3.5 py-2 rounded-md text-xs font-bold text-[#141923] dark:text-white transition-all"
                   >
                     <FaGithub size={14} /> GitHub (@EricMomo2957) <ExternalLink size={11} />
                   </a>
@@ -146,7 +146,7 @@ export default function Contact() {
                     href="https://linkedin.com"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 dark:bg-white/5 dark:hover:bg-white/10 border border-white/25 dark:border-white/10 px-3.5 py-2 rounded-md text-xs font-bold text-white transition-all"
+                    className="inline-flex items-center gap-2 bg-[#f8f9fb] hover:border-[#2563eb]/50 hover:text-[#2563eb] dark:bg-white/5 dark:hover:bg-white/10 dark:hover:text-[#2ecc71] border border-slate-200/90 dark:border-white/10 px-3.5 py-2 rounded-md text-xs font-bold text-[#141923] dark:text-white transition-all"
                   >
                     <FaLinkedin size={14} /> LinkedIn <ExternalLink size={11} />
                   </a>
@@ -154,7 +154,7 @@ export default function Contact() {
                     href="https://twitter.com"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 dark:bg-white/5 dark:hover:bg-white/10 border border-white/25 dark:border-white/10 px-3.5 py-2 rounded-md text-xs font-bold text-white transition-all"
+                    className="inline-flex items-center gap-2 bg-[#f8f9fb] hover:border-[#2563eb]/50 hover:text-[#2563eb] dark:bg-white/5 dark:hover:bg-white/10 dark:hover:text-[#2ecc71] border border-slate-200/90 dark:border-white/10 px-3.5 py-2 rounded-md text-xs font-bold text-[#141923] dark:text-white transition-all"
                   >
                     <FaTwitter size={14} /> Twitter <ExternalLink size={11} />
                   </a>
@@ -162,16 +162,16 @@ export default function Contact() {
               </div>
 
               {/* Availability Status */}
-              <div className="pt-4 border-t border-white/20 dark:border-white/10">
-                <p className="text-white/75 dark:text-slate-400 text-[10px] font-mono font-bold uppercase tracking-[0.2em] mb-2">
+              <div className="p-4 rounded-lg bg-[#eef3fc]/80 dark:bg-[#2ecc71]/10 border border-[#2563eb]/20 dark:border-[#2ecc71]/25">
+                <p className="text-[#2563eb] dark:text-[#2ecc71] text-[10px] font-mono font-bold uppercase tracking-[0.2em] mb-1.5">
                   Current Status
                 </p>
                 <div className="flex items-center gap-2.5">
                   <span className="relative flex h-2.5 w-2.5 shrink-0">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white dark:bg-[#2ecc71] opacity-75" />
-                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-white dark:bg-[#2ecc71]" />
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#2563eb] dark:bg-[#2ecc71] opacity-75" />
+                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#2563eb] dark:bg-[#2ecc71]" />
                   </span>
-                  <span className="text-white text-xs sm:text-sm font-semibold">
+                  <span className="text-[#141923] dark:text-white text-xs sm:text-sm font-semibold">
                     Available for Design Associate &amp; Developer Positions
                   </span>
                 </div>
@@ -278,24 +278,24 @@ export default function Contact() {
 
 function ContactItem({ icon, title, value, href, onCopy, copied }: ContactItemProps) {
   return (
-    <div className="flex items-center justify-between p-3.5 rounded-lg bg-white/15 dark:bg-white/[0.03] border border-white/20 dark:border-white/10 transition-colors">
+    <div className="flex items-center justify-between p-3.5 rounded-lg bg-[#f8f9fb] dark:bg-white/[0.03] border border-slate-200/90 dark:border-white/10 hover:border-[#2563eb]/40 dark:hover:border-[#2ecc71]/40 transition-colors">
       <div className="flex items-center gap-3 min-w-0">
-        <div className="p-2 rounded-md bg-white/20 dark:bg-white/5 text-white dark:text-[#2ecc71] shrink-0">
+        <div className="p-2 rounded-md bg-[#eef3fc] dark:bg-white/5 text-[#2563eb] dark:text-[#2ecc71] shrink-0">
           {icon}
         </div>
         <div className="min-w-0">
-          <p className="text-[9px] text-white/75 dark:text-slate-400 font-mono font-bold uppercase tracking-[0.18em]">
+          <p className="text-[9px] text-slate-500 dark:text-slate-400 font-mono font-bold uppercase tracking-[0.18em]">
             {title}
           </p>
           {href ? (
             <a
               href={href}
-              className="text-white font-semibold text-xs sm:text-sm hover:underline truncate block"
+              className="text-[#141923] dark:text-white font-semibold text-xs sm:text-sm hover:text-[#2563eb] dark:hover:text-[#2ecc71] transition-colors truncate block"
             >
               {value}
             </a>
           ) : (
-            <p className="text-white font-semibold text-xs sm:text-sm truncate">{value}</p>
+            <p className="text-[#141923] dark:text-white font-semibold text-xs sm:text-sm truncate">{value}</p>
           )}
         </div>
       </div>
@@ -305,9 +305,9 @@ function ContactItem({ icon, title, value, href, onCopy, copied }: ContactItemPr
           onClick={onCopy}
           title={`Copy ${title}`}
           aria-label={`Copy ${title}`}
-          className="p-2 text-white/80 hover:text-white dark:text-slate-400 dark:hover:text-[#2ecc71] transition-colors cursor-pointer shrink-0"
+          className="p-2 text-slate-500 hover:text-[#2563eb] dark:text-slate-400 dark:hover:text-[#2ecc71] transition-colors cursor-pointer shrink-0"
         >
-          {copied ? <Check size={15} /> : <Copy size={15} />}
+          {copied ? <Check size={15} className="text-[#2563eb] dark:text-[#2ecc71]" /> : <Copy size={15} />}
         </button>
       )}
     </div>

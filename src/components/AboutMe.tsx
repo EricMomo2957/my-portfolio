@@ -234,11 +234,11 @@ export default function AboutMe() {
             </div>
           </div>
 
-          {/* Asymmetric 12-Column Editorial Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Left Column (7 cols): Craft Narrative, Experience Highlights & Key Accolades */}
-            <div className="lg:col-span-7 space-y-6">
-              <div className="space-y-4">
+          {/* Row 1: Balanced 12-Column Editorial Split (Craft + Experience | Education + Status) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            {/* Left Column (7 cols): Craft Narrative & Experience Highlights */}
+            <div className="lg:col-span-7 flex flex-col justify-between gap-6">
+              <div className="space-y-3.5">
                 <div className="flex items-center gap-2 font-mono text-xs font-bold text-[#2563eb] dark:text-cyan-400">
                   <span className="text-[#2563eb] dark:text-[#2ecc71]">&gt;_</span>
                   <span className="tracking-[0.16em] uppercase">DESIGN &amp; FULL-STACK CRAFT</span>
@@ -254,13 +254,13 @@ export default function AboutMe() {
               </div>
 
               {/* Experience Highlights Card */}
-              <div className="p-6 rounded-xl bg-[#f8f9fb] dark:bg-white/[0.02] border border-slate-200/90 dark:border-white/10 space-y-4">
-                <div className="flex items-center justify-between">
+              <div className="p-6 rounded-xl bg-[#f8f9fb] dark:bg-white/[0.02] border border-slate-200/90 dark:border-white/10 shadow-xs space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-slate-200/80 dark:border-white/10">
                   <div className="flex items-center gap-2 font-mono text-xs font-bold text-[#2563eb] dark:text-blue-400">
                     <Briefcase size={15} />
                     <span className="tracking-[0.16em] uppercase">EXPERIENCE</span>
                   </div>
-                  <span className="px-2.5 py-0.5 rounded bg-[#2563eb]/10 text-[#2563eb] dark:bg-blue-500/10 dark:text-blue-400 text-[11px] font-mono font-bold border border-[#2563eb]/20 dark:border-blue-500/20">
+                  <span className="px-2.5 py-0.5 rounded bg-[#eef3fc] text-[#2563eb] dark:bg-blue-500/10 dark:text-blue-400 text-[11px] font-mono font-bold border border-[#2563eb]/20 dark:border-blue-500/20">
                     2026
                   </span>
                 </div>
@@ -305,97 +305,98 @@ export default function AboutMe() {
                   </div>
                 </div>
               </div>
-
-              {/* Key Accolades & Accreditations 2x2 Architectural Grid */}
-              <div className="p-6 rounded-xl bg-[#f8f9fb] dark:bg-white/[0.02] border border-slate-200/90 dark:border-white/10 space-y-4">
-                <div className="flex items-center gap-2 font-mono text-xs font-bold text-[#2563eb] dark:text-[#2ecc71]">
-                  <Award size={15} />
-                  <span className="tracking-[0.16em] uppercase">KEY ACCOLADES &amp; ACCREDITATIONS</span>
-                </div>
-
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                  <div className="p-3.5 rounded-lg bg-white dark:bg-white/[0.03] border border-slate-200/90 dark:border-white/10 space-y-1">
-                    <div className="text-base font-black text-[#141923] dark:text-amber-400">CCNAv7</div>
-                    <div className="text-xs text-slate-700 dark:text-slate-300 font-semibold">Cisco Certified (SRWE &amp; ITN)</div>
-                    <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">Routing &amp; Switching</div>
-                  </div>
-
-                  <div className="p-3.5 rounded-lg bg-white dark:bg-white/[0.03] border border-slate-200/90 dark:border-white/10 space-y-1">
-                    <div className="text-base font-black text-[#2563eb] dark:text-cyan-400">ChronoNav</div>
-                    <div className="text-xs text-slate-700 dark:text-slate-300 font-semibold">Capstone Lead Developer</div>
-                    <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">OCR Schedule Extraction</div>
-                  </div>
-
-                  <div className="p-3.5 rounded-lg bg-white dark:bg-white/[0.03] border border-slate-200/90 dark:border-white/10 space-y-1">
-                    <div className="text-base font-black text-[#2563eb] dark:text-[#2ecc71]">3+ Systems</div>
-                    <div className="text-xs text-slate-700 dark:text-slate-300 font-semibold">Production &amp; In-House</div>
-                    <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">Full-Stack Deployments</div>
-                  </div>
-
-                  <div className="p-3.5 rounded-lg bg-white dark:bg-white/[0.03] border border-slate-200/90 dark:border-white/10 space-y-1">
-                    <div className="text-base font-black text-[#141923] dark:text-purple-400">KATD Solutions</div>
-                    <div className="text-xs text-slate-700 dark:text-slate-300 font-semibold">Co-Founder &amp; Systems Lead</div>
-                    <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">Cooperative FinTech</div>
-                  </div>
-                </div>
-              </div>
             </div>
 
-            {/* Right Column (5 cols): Sage Editorial Education Card */}
+            {/* Right Column (5 cols): Modern Clean Education & Current Status Card */}
             <div className="lg:col-span-5">
-              {/* Sage-Slate Architectural Feature Card (echoes sage green panel in reference photo) */}
-              <div className="p-6 sm:p-7 rounded-xl bg-[#9aa797] text-white dark:bg-[#0b1b13] border border-[#8b9888] dark:border-emerald-500/20 shadow-sm space-y-6">
-                <div className="space-y-3">
-                  <div className="flex items-center gap-2 font-mono text-xs font-bold text-white/85 dark:text-[#2ecc71]">
-                    <GraduationCap size={15} />
-                    <span className="tracking-[0.18em] uppercase">EDUCATION</span>
-                  </div>
-
-                  <div className="space-y-1">
-                    <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
-                      BS in Information Technology
-                    </h3>
-                    <p className="text-sm font-bold text-white/95 dark:text-cyan-400">
-                      University of Cebu – Main Campus
-                    </p>
-                    <p className="text-xs text-white/80 dark:text-slate-400 font-mono">
-                      Graduation: June 2026 • Cebu City, PH
-                    </p>
-                  </div>
-                </div>
-
-                {/* Quick Contact & Location Chips */}
-                <div className="space-y-2 text-xs font-mono">
-                  <div className="flex items-center gap-2.5 p-2.5 rounded-md bg-white/15 dark:bg-white/[0.04] border border-white/20 dark:border-white/10 text-white">
-                    <MapPin size={13} className="text-white dark:text-[#2ecc71] shrink-0" />
-                    <span className="truncate">Cebu City, 6000 Philippines</span>
-                  </div>
-                  <a
-                    href="mailto:momoe2957@gmail.com"
-                    className="flex items-center justify-between p-2.5 rounded-md bg-white/15 hover:bg-white/25 dark:bg-white/[0.04] dark:hover:bg-white/10 border border-white/20 dark:border-white/10 text-white transition-all group"
-                  >
-                    <div className="flex items-center gap-2.5 truncate">
-                      <Mail size={13} className="text-white dark:text-[#2ecc71] shrink-0" />
-                      <span className="truncate">momoe2957@gmail.com</span>
+              <div className="h-full p-6 sm:p-7 rounded-xl bg-[#f8f9fb] dark:bg-[#0b1b13] border border-slate-200/90 dark:border-emerald-500/20 border-t-2 border-t-[#2563eb] dark:border-t-[#2ecc71] shadow-xs flex flex-col justify-between gap-6">
+                <div className="space-y-5">
+                  <div className="space-y-2.5 pb-4 border-b border-slate-200/80 dark:border-white/10">
+                    <div className="flex items-center gap-2 font-mono text-xs font-bold text-[#2563eb] dark:text-[#2ecc71]">
+                      <GraduationCap size={15} />
+                      <span className="tracking-[0.18em] uppercase">EDUCATION</span>
                     </div>
-                    <ArrowUpRight size={12} className="text-white/80 group-hover:text-white shrink-0" />
-                  </a>
-                  <div className="flex items-center gap-2.5 p-2.5 rounded-md bg-white/15 dark:bg-white/[0.04] border border-white/20 dark:border-white/10 text-white">
-                    <Phone size={13} className="text-white dark:text-[#2ecc71] shrink-0" />
-                    <span>+63 935 273 7624</span>
+
+                    <div className="space-y-1">
+                      <h3 className="text-xl sm:text-2xl font-extrabold text-[#141923] dark:text-white tracking-tight">
+                        BS in Information Technology
+                      </h3>
+                      <p className="text-sm font-bold text-[#2563eb] dark:text-cyan-400">
+                        University of Cebu – Main Campus
+                      </p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400 font-mono">
+                        Graduation: June 2026 • Cebu City, PH
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Quick Contact & Location Chips */}
+                  <div className="space-y-2 text-xs font-mono">
+                    <div className="flex items-center gap-2.5 p-2.5 rounded-lg bg-white dark:bg-white/[0.04] border border-slate-200/90 dark:border-white/10 text-slate-700 dark:text-slate-200">
+                      <MapPin size={14} className="text-[#2563eb] dark:text-[#2ecc71] shrink-0" />
+                      <span className="truncate">Cebu City, 6000 Philippines</span>
+                    </div>
+                    <a
+                      href="mailto:momoe2957@gmail.com"
+                      className="flex items-center justify-between p-2.5 rounded-lg bg-white hover:border-[#2563eb]/50 dark:bg-white/[0.04] dark:hover:border-[#2ecc71]/50 border border-slate-200/90 dark:border-white/10 text-slate-700 dark:text-slate-200 transition-all group"
+                    >
+                      <div className="flex items-center gap-2.5 truncate">
+                        <Mail size={14} className="text-[#2563eb] dark:text-[#2ecc71] shrink-0" />
+                        <span className="truncate">momoe2957@gmail.com</span>
+                      </div>
+                      <ArrowUpRight size={13} className="text-slate-400 group-hover:text-[#2563eb] dark:group-hover:text-[#2ecc71] shrink-0 transition-colors" />
+                    </a>
+                    <div className="flex items-center gap-2.5 p-2.5 rounded-lg bg-white dark:bg-white/[0.04] border border-slate-200/90 dark:border-white/10 text-slate-700 dark:text-slate-200">
+                      <Phone size={14} className="text-[#2563eb] dark:text-[#2ecc71] shrink-0" />
+                      <span>+63 935 273 7624</span>
+                    </div>
                   </div>
                 </div>
 
                 {/* Current Status Box */}
-                <div className="p-4 rounded-lg bg-black/15 dark:bg-white/[0.03] border border-white/15 dark:border-white/10 space-y-1.5">
-                  <div className="flex items-center gap-2 text-xs font-bold text-white dark:text-cyan-400 font-mono">
-                    <span className="w-2 h-2 rounded-full bg-white dark:bg-[#2ecc71] animate-pulse" />
+                <div className="p-4 rounded-lg bg-[#eef3fc]/80 dark:bg-[#2ecc71]/10 border border-[#2563eb]/20 dark:border-[#2ecc71]/25 space-y-1.5">
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#2563eb] dark:text-[#2ecc71] font-mono">
+                    <span className="w-2 h-2 rounded-full bg-[#2563eb] dark:bg-[#2ecc71] animate-pulse" />
                     <span>Current Status</span>
                   </div>
-                  <p className="text-xs text-white/90 dark:text-slate-300 leading-relaxed">
+                  <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
                     Open for full-time IT roles, Associate Web Developer, Design Associate, and freelance full-stack projects.
                   </p>
                 </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Row 2: Full-Width Key Accolades & Accreditations Strip */}
+          <div className="space-y-4">
+            <div className="flex items-center gap-2 font-mono text-xs font-bold text-[#2563eb] dark:text-[#2ecc71]">
+              <Award size={15} />
+              <span className="tracking-[0.16em] uppercase">KEY ACCOLADES &amp; ACCREDITATIONS</span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="p-4 rounded-xl bg-[#f8f9fb] dark:bg-white/[0.03] border border-slate-200/90 dark:border-white/10 hover:border-[#2563eb]/40 dark:hover:border-[#2ecc71]/40 transition-colors space-y-1">
+                <div className="text-base font-black text-[#141923] dark:text-amber-400">CCNAv7</div>
+                <div className="text-xs text-slate-700 dark:text-slate-300 font-semibold">Cisco Certified (SRWE &amp; ITN)</div>
+                <div className="text-[11px] text-slate-500 dark:text-slate-400 font-mono">Routing &amp; Switching</div>
+              </div>
+
+              <div className="p-4 rounded-xl bg-[#f8f9fb] dark:bg-white/[0.03] border border-slate-200/90 dark:border-white/10 hover:border-[#2563eb]/40 dark:hover:border-[#2ecc71]/40 transition-colors space-y-1">
+                <div className="text-base font-black text-[#2563eb] dark:text-cyan-400">ChronoNav</div>
+                <div className="text-xs text-slate-700 dark:text-slate-300 font-semibold">Capstone Lead Developer</div>
+                <div className="text-[11px] text-slate-500 dark:text-slate-400 font-mono">OCR Schedule Extraction</div>
+              </div>
+
+              <div className="p-4 rounded-xl bg-[#f8f9fb] dark:bg-white/[0.03] border border-slate-200/90 dark:border-white/10 hover:border-[#2563eb]/40 dark:hover:border-[#2ecc71]/40 transition-colors space-y-1">
+                <div className="text-base font-black text-[#2563eb] dark:text-[#2ecc71]">3+ Systems</div>
+                <div className="text-xs text-slate-700 dark:text-slate-300 font-semibold">Production &amp; In-House</div>
+                <div className="text-[11px] text-slate-500 dark:text-slate-400 font-mono">Full-Stack Deployments</div>
+              </div>
+
+              <div className="p-4 rounded-xl bg-[#f8f9fb] dark:bg-white/[0.03] border border-slate-200/90 dark:border-white/10 hover:border-[#2563eb]/40 dark:hover:border-[#2ecc71]/40 transition-colors space-y-1">
+                <div className="text-base font-black text-[#141923] dark:text-purple-400">KATD Solutions</div>
+                <div className="text-xs text-slate-700 dark:text-slate-300 font-semibold">Co-Founder &amp; Systems Lead</div>
+                <div className="text-[11px] text-slate-500 dark:text-slate-400 font-mono">Cooperative FinTech</div>
               </div>
             </div>
           </div>
