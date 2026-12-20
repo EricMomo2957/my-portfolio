@@ -80,7 +80,7 @@ const projects = [
     ],
     technologies: "Web: WordPress, Elementor · Development: HTML, CSS, JavaScript, PHP/MySQL · Design: Canva, Photoshop · Tools: WinSCP, XAMPP, VS Code",
     outcome: "Developed Mentor Log, a locally hosted OJT management system that was actively used within the company to organize trainee attendance and mentorship records. This internship provided hands-on experience in web development, IT administration, client-oriented work, digital content creation, data management, and building a real-world internal system.",
-    image: "/images/mentorlog.png",
+    image: "/images/mentorlog.jpg",
     githubUrl: "https://github.com/EricMomo2957/MentorLog",
     liveUrl: "https://mentor-log-two.vercel.app/"
   },
